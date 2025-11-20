@@ -1,0 +1,22 @@
+org: utec12345
+service: api-web-scraping
+
+provider:
+  name: aws
+  runtime: python3.12
+  memorySize: 1024
+  timeout: 20
+  iam:
+    role: arn:aws:iam::676127947384:role/LabRole
+
+functions:
+  scrape_table:
+    handler: scrap_table.lambda_handler
+    package:
+      include:
+        - ./**
+    events:
+      - http:
+          path: scrape/table
+          method: get
+          cors: true
